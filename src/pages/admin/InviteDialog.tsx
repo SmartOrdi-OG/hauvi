@@ -24,7 +24,7 @@ export default function InviteDialog({ unitId, unitLabel, onClose }: Props) {
   const activateUrl = result ? `${location.origin}/activate?code=${result.code}` : ''
 
   useEffect(() => {
-    if (result?.method === 'office_qr') QRCode.toDataURL(activateUrl, { margin: 1, width: 280, color: { dark: '#2B000D', light: '#FFFFFF' } }).then(setQr)
+    if (result?.method === 'office_qr') QRCode.toDataURL(activateUrl, { margin: 1, width: 280, color: { dark: '#1E1B4B', light: '#FFFFFF' } }).then(setQr)
   }, [result, activateUrl])
 
   useEffect(() => {
