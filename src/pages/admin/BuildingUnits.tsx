@@ -27,8 +27,10 @@ export default function BuildingUnits() {
     setBuilding(b.data)
     const u = await supabase.from('units')
       .select('id, stiege, top, residents(count), invites(id, method, email, expires_at, used_at)')
-      .eq('building_id', id).order('stiege').order('created_at')
-    if (u.error) setError(friendlyError(u.error)); else setUnits((u.data ?? []) as Unit[])
+      .eq('building_id', id)
+    // Natürliche Sortierung (Top 2 vor Top 10); created_at ist bei Wohnungen aus einem Insert identisch.
+    if (u.error) setError(friendlyError(u.error))
+    else setUnits(((u.data ?? []) as Unit[]).sort((a, b) => a.stiege - b.stiege || a.top.localeCompare(b.top, 'de', { numeric: true })))
   }, [id])
   useEffect(() => { load() }, [load])
 
