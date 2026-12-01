@@ -1,24 +1,30 @@
-/* HAUVI Farbpalette (Owner-Entscheidung 01.12.2026)
-   #2B000D · #520018 · #7C0A2A · #A5143C · #D9476D · #F8B3C4
-   Kontrast (WCAG): #A5143C auf Weiß 7.6:1 · #7C0A2A auf Weiß 10.9:1 · #2B000D auf #FFF5F7 17.7:1
-   #D9476D auf Weiß nur 4.1:1 → nur für Flächen/Akzente, nicht für kleinen Text. */
+/* HAUVI Farbpalette v3 (Owner, 01.12.2026) – Indigo:
+   #1E1B4B · #4338CA · #6366F1 · #A5B4FC · #E0E7FF · #F8FAFF
+   Kontrast (WCAG): #4338CA auf Weiß 7.9:1 → Hauptfarbe · #1E1B4B auf #F8FAFF 15.3:1 → Text.
+   #6366F1 (4.5:1) nur für große Elemente/Fokus · #A5B4FC/#E0E7FF nur Flächen.
+   Dark Mode: #A5B4FC auf #121033 9.2:1, Buttons dort mit dunklem Text. */
 :root {
-  --c-900: #2B000D;
-  --c-800: #520018;
-  --c-700: #7C0A2A;
-  --c-600: #A5143C;
-  --c-400: #D9476D;
-  --c-200: #F8B3C4;
+  --indigo-950: #121033;
+  --indigo-900: #1E1B4B;
+  --indigo-700: #4338CA;
+  --indigo-500: #6366F1;
+  --indigo-300: #A5B4FC;
+  --indigo-100: #E0E7FF;
+  --indigo-50: #F8FAFF;
 
-  --brand: var(--c-600);
-  --brand-strong: var(--c-700);
-  --accent: var(--c-400);
-  --ink: var(--c-900);
-  --muted: #6b4a55;
-  --bg: #FFF5F7;
+  --brand: var(--indigo-700);
+  --brand-strong: var(--indigo-900);
+  --btn-text: #ffffff;
+  --accent: var(--indigo-500);
+  --ink: var(--indigo-900);
+  --muted: #545a7a;
+  --bg: var(--indigo-50);
   --card: #ffffff;
-  --border: #f0cdd7;
-  --focus: var(--c-400);
+  --border: var(--indigo-100);
+  --focus: var(--indigo-500);
+  --badge-ok-bg: var(--indigo-100); --badge-ok-ink: var(--indigo-900);
+  --badge-wait-bg: #ffffff;         --badge-wait-ink: var(--indigo-700);
+  --badge-bg: #eef0f6;              --badge-ink: var(--muted);
 
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   color: var(--ink);
@@ -26,13 +32,18 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --brand: var(--c-400);
-    --brand-strong: var(--c-200);
-    --ink: #fbe8ee;
-    --muted: #d9a9b7;
-    --bg: var(--c-900);
-    --card: var(--c-800);
-    --border: var(--c-700);
+    --brand: var(--indigo-300);
+    --brand-strong: var(--indigo-100);
+    --btn-text: var(--indigo-950);
+    --accent: var(--indigo-300);
+    --ink: var(--indigo-100);
+    --muted: #a6acd0;
+    --bg: var(--indigo-950);
+    --card: var(--indigo-900);
+    --border: #2f2b6b;
+    --badge-ok-bg: #3730a3;   --badge-ok-ink: var(--indigo-100);
+    --badge-wait-bg: var(--indigo-900); --badge-wait-ink: var(--indigo-300);
+    --badge-bg: #2f2b6b;      --badge-ink: var(--muted);
   }
 }
 * { box-sizing: border-box; }
@@ -41,7 +52,7 @@ body { margin: 0; background: var(--bg); }
 h1 { color: var(--brand-strong); }
 .muted { color: var(--muted); }
 .stack { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
-.btn { display: inline-block; text-align: center; padding: 14px 18px; border-radius: 999px; border: 0; background: var(--brand); color: #fff; font-weight: 600; font-size: 16px; text-decoration: none; cursor: pointer; }
+.btn { display: inline-block; text-align: center; padding: 14px 18px; border-radius: 999px; border: 0; background: var(--brand); color: var(--btn-text); font-weight: 600; font-size: 16px; text-decoration: none; cursor: pointer; }
 .btn:hover { background: var(--brand-strong); }
 .btn:disabled { opacity: .5; cursor: default; }
 .btn.secondary { background: var(--card); color: var(--brand); border: 1.5px solid var(--brand); }
@@ -56,12 +67,12 @@ select, input { font-size: 16px; padding: 12px; border-radius: 12px; border: 1px
 .row.between { justify-content: space-between; align-items: flex-start; }
 .grow1 { flex: 1; } .grow3 { flex: 3; }
 .small { font-size: 13px; }
-.error { color: #b3123a; font-weight: 600; }
+.error { color: #b0245f; font-weight: 600; }
 .ok { color: #1e7a4d; font-weight: 600; }
 .link { background: none; border: 0; color: var(--brand); font-weight: 600; cursor: pointer; text-decoration: none; padding: 0; font-size: 15px; }
 .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
 .tab { border: 1.5px solid var(--border); background: var(--card); color: var(--ink); padding: 8px 16px; border-radius: 999px; font-weight: 600; cursor: pointer; }
-.tab.active { background: var(--brand); border-color: var(--brand); color: #fff; }
+.tab.active { background: var(--brand); border-color: var(--brand); color: var(--btn-text); }
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin-top: 16px; }
 .card { display: flex; flex-direction: column; gap: 4px; padding: 18px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; color: var(--ink); text-decoration: none; }
 .card.add { align-items: center; justify-content: center; color: var(--brand); font-weight: 700; border-style: dashed; min-height: 110px; }
@@ -71,11 +82,11 @@ select, input { font-size: 16px; padding: 12px; border-radius: 12px; border: 1px
 .unit { display: flex; align-items: center; gap: 12px; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 10px 14px; }
 .unit-name { flex: 1; text-align: start; background: none; border: 0; font-size: 16px; font-weight: 700; color: var(--ink); cursor: text; padding: 4px 0; }
 .unit input { flex: 1; }
-.badge { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: #f3e6ea; color: var(--muted); white-space: nowrap; }
-.badge.ok { background: #e3f4ea; color: #1e7a4d; }
-.badge.wait { background: var(--c-200); color: var(--c-900); }
+.badge { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: var(--badge-bg); color: var(--badge-ink); white-space: nowrap; }
+.badge.ok { background: var(--badge-ok-bg); color: var(--badge-ok-ink); }
+.badge.wait { background: var(--badge-wait-bg); color: var(--badge-wait-ink); outline: 1.5px dashed var(--indigo-300); outline-offset: -1.5px; }
 .btn.small { padding: 8px 14px; font-size: 14px; }
-.overlay { position: fixed; inset: 0; background: rgba(43, 0, 13, .55); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
+.overlay { position: fixed; inset: 0; background: rgba(30, 27, 75, .55); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 10; }
 .dialog { background: var(--bg); border-radius: 20px; padding: 20px; width: 100%; max-width: 440px; max-height: 90vh; overflow: auto; }
 .dialog h2 { font-size: 18px; margin: 0; color: var(--brand-strong); }
 .codebox { font-family: ui-monospace, monospace; font-size: 30px; letter-spacing: 4px; text-align: center; background: var(--card); border: 2px dashed var(--brand); border-radius: 14px; padding: 14px; margin: 0; direction: ltr; }
