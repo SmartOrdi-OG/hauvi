@@ -1,11 +1,13 @@
 import { useState, type FormEvent } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { LANGUAGES, isRtl, type LangCode } from '../../i18n/languages'
 import { t } from '../../i18n/strings'
 
 /** Screen 9: Sprache wählen → einmaligen Code eingeben → Konto wird aktiviert (Logik folgt in Phase 2). */
 export default function Activate() {
   const [lang, setLang] = useState<LangCode>('de')
-  const [code, setCode] = useState('')
+  const [params] = useSearchParams()
+  const [code, setCode] = useState((params.get('code') ?? '').toUpperCase().slice(0, 9))
 
   function onSubmit(e: FormEvent) {
     e.preventDefault()
@@ -27,6 +29,7 @@ export default function Activate() {
         <p className="muted">{t(lang, 'activateHint')}</p>
         <input
           className="code"
+          dir="ltr"
           value={code}
           onChange={(e) => setCode(e.target.value.toUpperCase())}
           placeholder="XXXX-XXXX"
