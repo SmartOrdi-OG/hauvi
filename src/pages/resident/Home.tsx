@@ -5,6 +5,7 @@ import { useLang } from '../../lib/lang'
 import { useResident } from '../../lib/resident'
 import { NOTICE_TYPE_KEY, formatDateTime, type Notice } from '../../lib/types'
 import LangSelect from './LangSelect'
+import PhoneEdit from '../../components/PhoneEdit'
 import { WorkItem, useWorks } from './MyReports'
 
 type Row = Notice & { notice_reads: { resident_id: string }[] }
@@ -76,6 +77,7 @@ export default function ResidentHome() {
         })}
       </ul>
       <LangSelect onChange={changeLang} />
+      <PhoneEdit residentId={residency.id} />
     </main>
   )
 }
