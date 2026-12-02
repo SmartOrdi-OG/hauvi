@@ -6,7 +6,7 @@ import { useLang } from '../../lib/lang'
 import LangSelect from './LangSelect'
 import Logo from '../../components/Logo'
 
-/** Bewohner-Login ohne Passwort: E-Mail → 6-stelliger Code (Supabase OTP). */
+/** Bewohner-Login ohne Passwort: E-Mail → Link (Standard-Vorlage von Supabase) oder Code (sobald eigene Vorlage mit {{ .Token }} aktiv ist). */
 export default function ResidentLogin() {
   const { tr, dir } = useLang()
   const { session } = useAuth()
@@ -25,7 +25,7 @@ export default function ResidentLogin() {
     e.preventDefault()
     if (!supabase) return
     setBusy(true); setError('')
-    const { error } = await supabase.auth.signInWithOtp({ email: email.trim(), options: { shouldCreateUser: true } })
+    const { error } = await supabase.auth.signInWithOtp({ email: email.trim(), options: { shouldCreateUser: true, emailRedirectTo: `${location.origin}${next}` } })
     setBusy(false)
     if (error) setError(error.status === 429 ? tr('tooManyAttempts') : error.message); else setSent(true)
   }
@@ -55,6 +55,7 @@ export default function ResidentLogin() {
       ) : (
         <form className="stack" onSubmit={verify}>
           <p className="muted">{tr('codeSentTo')} <strong dir="ltr">{email}</strong></p>
+          <p className="hint">{tr('checkEmail')}</p>
           <label className="field"><span>{tr('codeLabel')}</span>
             <input className="code" dir="ltr" inputMode="numeric" autoComplete="one-time-code" maxLength={8}
               value={token} onChange={(e) => setToken(e.target.value.replace(/\D/g, ''))} />

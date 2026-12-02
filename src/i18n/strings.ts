@@ -61,6 +61,7 @@ const de = {
   euro: 'Euro-Notruf',
   notLinked: 'Dieses Konto ist noch mit keiner Wohnung verbunden.',
   error: 'Etwas ist schiefgelaufen. Bitte erneut versuchen.',
+  checkEmail: 'Öffne den Link in der E-Mail auf diesem Gerät – oder gib den Code ein, falls die E-Mail einen enthält.',
   ...ticketsDe,
 }
 
@@ -69,6 +70,7 @@ type Strings = Record<StringKey, string>
 
 const en: Partial<Strings> = {
   ...ticketsEn,
+  checkEmail: 'Open the link in the email on this device – or enter the code if the email contains one.',
   adminArea: 'Management', residentArea: 'Residents',
   activateTitle: 'Activate account', activateHint: 'Enter the code you received from your property management.',
   machineTranslation: 'Automatic translation – the German text is authoritative.', showOriginal: 'Show original',
@@ -93,6 +95,7 @@ const en: Partial<Strings> = {
 
 const ar: Partial<Strings> = {
   ...ticketsAr,
+  checkEmail: 'افتح الرابط الموجود في البريد على هذا الجهاز – أو أدخل الرمز إن وُجد في البريد.',
   adminArea: 'الإدارة', residentArea: 'السكان',
   activateTitle: 'تفعيل الحساب', activateHint: 'أدخل الرمز الذي حصلت عليه من إدارة المبنى.',
   machineTranslation: 'ترجمة آلية – النص الألماني هو المعتمد.', showOriginal: 'عرض النص الأصلي',
@@ -117,6 +120,7 @@ const ar: Partial<Strings> = {
 
 const tr: Partial<Strings> = {
   ...ticketsTr,
+  checkEmail: 'E-postadaki bağlantıyı bu cihazda açın – veya e-postada varsa kodu girin.',
   activateTitle: 'Hesabı etkinleştir', activateHint: 'Bina yönetiminizden aldığınız kodu girin.',
   machineTranslation: 'Otomatik çeviri – geçerli olan Almanca metindir.', showOriginal: 'Orijinali göster', language: 'Dil',
   loginTitle: 'Giriş yap', emailLabel: 'E-posta adresi', sendCode: 'Kod gönder', codeSentTo: 'Şu adrese bir kod gönderdik:',
@@ -138,6 +142,7 @@ const tr: Partial<Strings> = {
 
 const bs: Partial<Strings> = {
   ...ticketsBs,
+  checkEmail: 'Otvori link iz e-maila na ovom uređaju – ili unesi kod ako ga e-mail sadrži.',
   activateTitle: 'Aktiviraj račun', activateHint: 'Unesi kod koji si dobio/la od upravitelja zgrade.',
   machineTranslation: 'Automatski prijevod – mjerodavan je njemački tekst.', showOriginal: 'Prikaži original', language: 'Jezik',
   loginTitle: 'Prijava', emailLabel: 'E-mail adresa', sendCode: 'Pošalji kod', codeSentTo: 'Poslali smo ti kod na:',
@@ -159,6 +164,7 @@ const bs: Partial<Strings> = {
 
 const ro: Partial<Strings> = {
   ...ticketsRo,
+  checkEmail: 'Deschide linkul din e-mail pe acest dispozitiv – sau introdu codul, dacă e-mailul conține unul.',
   activateTitle: 'Activează contul', activateHint: 'Introdu codul primit de la administrația clădirii.',
   machineTranslation: 'Traducere automată – textul german este cel valabil.', showOriginal: 'Arată originalul', language: 'Limba',
   loginTitle: 'Autentificare', emailLabel: 'Adresa de e-mail', sendCode: 'Trimite codul', codeSentTo: 'Ți-am trimis un cod la:',
@@ -180,6 +186,7 @@ const ro: Partial<Strings> = {
 
 const pl: Partial<Strings> = {
   ...ticketsPl,
+  checkEmail: 'Otwórz link z e-maila na tym urządzeniu – lub wpisz kod, jeśli e-mail go zawiera.',
   activateTitle: 'Aktywuj konto', activateHint: 'Wpisz kod otrzymany od zarządcy budynku.',
   machineTranslation: 'Tłumaczenie automatyczne – obowiązuje tekst niemiecki.', showOriginal: 'Pokaż oryginał', language: 'Język',
   loginTitle: 'Zaloguj się', emailLabel: 'Adres e-mail', sendCode: 'Wyślij kod', codeSentTo: 'Wysłaliśmy kod na adres:',
@@ -201,6 +208,7 @@ const pl: Partial<Strings> = {
 
 const uk: Partial<Strings> = {
   ...ticketsUk,
+  checkEmail: 'Відкрийте посилання з листа на цьому пристрої – або введіть код, якщо він є в листі.',
   activateTitle: 'Активувати обліковий запис', activateHint: 'Введіть код, який ви отримали від керуючої компанії будинку.',
   machineTranslation: 'Автоматичний переклад – чинним є німецький текст.', showOriginal: 'Показати оригінал', language: 'Мова',
   loginTitle: 'Увійти', emailLabel: 'Електронна пошта', sendCode: 'Надіслати код', codeSentTo: 'Ми надіслали код на:',
@@ -222,6 +230,7 @@ const uk: Partial<Strings> = {
 
 const fa: Partial<Strings> = {
   ...ticketsFa,
+  checkEmail: 'لینک داخل ایمیل را روی همین دستگاه باز کنید – یا اگر ایمیل کدی دارد، آن را وارد کنید.',
   activateTitle: 'فعال‌سازی حساب', activateHint: 'کدی را که از مدیریت ساختمان گرفته‌اید وارد کنید.',
   machineTranslation: 'ترجمهٔ خودکار – متن آلمانی معتبر است.', showOriginal: 'نمایش متن اصلی', language: 'زبان',
   loginTitle: 'ورود', emailLabel: 'آدرس ایمیل', sendCode: 'ارسال کد', codeSentTo: 'یک کد برایتان فرستادیم به:',
