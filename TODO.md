@@ -1,6 +1,6 @@
 # HAUVI – Stand & To-do
 
-Stand: 02.12.2026 · Live: https://hauvi.vercel.app · Plan & Entscheidungen: [`docs/plan.md`](docs/plan.md)
+Stand: 02.12.2026 (Phase 2 als PR offen) · Live: https://hauvi.vercel.app · Plan & Entscheidungen: [`docs/plan.md`](docs/plan.md)
 
 Regeln: jede Änderung über Branch + PR, Merge nur nach OK des Owners. Keine Secrets committen.
 Datenbank-Änderungen nur als neue Datei in `supabase/migrations/` + Test in `supabase/tests/`.
@@ -30,16 +30,23 @@ Datenbank-Änderungen nur als neue Datei in `supabase/migrations/` + Test in `su
 - [ ] 2FA für Verwaltung
 - [ ] Einladungs-Code automatisch per E-Mail senden (wartet auf Resend)
 
-## Phase 2 · Bewohner + Aushänge ⏭ als Nächstes
-- [ ] Bewohner-Login per E-Mail-Code (ohne Passwort)
-- [ ] Konto aktivieren mit Einladungs-Code (Screen 9) – `redeem_invite()` existiert schon
-- [ ] Start Bewohner (Screen 3)
-- [ ] Neuer Aushang + geplante Veröffentlichung (Screen 7)
-- [ ] Aushang lesen, „Gelesen“, Lesequote für die Verwaltung (Screen 11)
-- [ ] Kontakt & Notdienst, Telefonnummer nur wenn `show_phone` (Screen 12)
-- [ ] **Notfall-Button** auf der Startseite: Wasser/Gas/Lift steckt → direkt anrufen, kein Ticket (neu 02.12.)
-- [ ] **„Wer zahlt was?“**: feste Seite in der Sprache des Bewohners zu MRG/WEG – Reparaturen, Ausmalen, Kosten (neu 02.12.)
-- [ ] Push + E-Mail-Benachrichtigung
+## Phase 2 · Bewohner + Aushänge 🔄 Code fertig (PR), Supabase-Schritte offen
+- [x] Migration `0004_phase2_residents.sql` + Tests `rls_phase2.sql`:
+  Bewohner kann `unit_id`/`status` nicht mehr ändern (nur Name + Sprache über `update_my_profile`),
+  Hausmeister-Telefon/E-Mail nur mit `show_phone` (`building_contacts`), „Gelesen“ nur für sichtbare Aushänge,
+  Lesequote `notice_stats`
+- [x] Bewohner-Login per E-Mail-Code (ohne Passwort) – `/app/login`
+- [x] Konto aktivieren mit Einladungs-Code, Name, Zustimmung (Screen 9) – `/activate`
+- [x] Start Bewohner mit Neu-Markierung (Screen 3) – `/app`
+- [x] Neuer Aushang + Stiegen + geplante Veröffentlichung (Screen 7) – `/admin/buildings/:id/notices/new`
+- [x] Aushang lesen, „Gelesen“, „In den Kalender“, Lesequote für die Verwaltung (Screen 11)
+- [x] Kontakt & Notdienst, Verwaltung pflegt Kontakte (Screen 12) – `/app/contact`, `/admin/buildings/:id/contacts`
+- [x] **Notfall-Button**: Notrufe AT (122/133/144/128/112) + Notdienst des Hauses – `/app/emergency`
+- [x] **„Wer zahlt was?“** in 9 Sprachen – `/app/rights` (**Entwurf, vor Pilot juristisch prüfen**)
+- [x] Bewohner-Oberfläche in allen 9 Sprachen (Aushänge selbst vorerst nur Deutsch)
+- [ ] **Supabase:** `0004` im SQL-Editor ausführen
+- [ ] **Supabase Auth → Email Templates:** „Magic Link“ mit `{{ .Token }}` (Code statt Link); „Confirm signup“ zusätzlich `{{ .Token }}` (Link für Verwaltung bleibt)
+- [ ] Push (VAPID-Keys) + E-Mail-Benachrichtigung (Resend) – verschoben, brauchen Schlüssel
 
 ## Phase 3 · Meldungen
 - [ ] Neue Meldung von Hausmeister **und** Bewohner, Fotos ohne GPS-Daten (Screen 4)
@@ -48,6 +55,7 @@ Datenbank-Änderungen nur als neue Datei in `supabase/migrations/` + Test in `su
 
 ## Phase 4 · Echttest
 - [ ] Datenschutzerklärung, AVV, AGB
+- [ ] „Wer zahlt was?“ juristisch prüfen lassen (`src/content/rights.ts`)
 - [ ] Ein echtes Haus für einen Monat
 
 ## Bewusst verschoben

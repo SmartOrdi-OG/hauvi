@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
 import { friendlyError } from '../../lib/errors'
 import InviteDialog from './InviteDialog'
+import BuildingNav from './BuildingNav'
 
 type Invite = { id: string; method: string; email: string | null; expires_at: string; used_at: string | null }
 type Unit = { id: string; stiege: number; top: string; residents: { count: number }[]; invites: Invite[] }
@@ -55,6 +56,7 @@ export default function BuildingUnits() {
       <Link to="/admin" className="link">← Gebäude</Link>
       <h1>{building.name}</h1>
       <p className="muted">{building.street}, {building.zip} {building.city}</p>
+      <BuildingNav id={building.id} />
       <p className="summary">{stats.total} Wohnungen · {stats.confirmed} bestätigt · {stats.pending} Einladung offen</p>
       {error && <p className="error">{error}</p>}
 
