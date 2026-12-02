@@ -1,6 +1,6 @@
 # HAUVI – Stand & To-do
 
-Stand: 02.12.2026 (Phase 2 als PR offen) · Live: https://hauvi.vercel.app · Plan & Entscheidungen: [`docs/plan.md`](docs/plan.md)
+Stand: 02.12.2026 (Phase 2 gemergt, Phase 3 als PR offen) · Live: https://hauvi.vercel.app · Plan & Entscheidungen: [`docs/plan.md`](docs/plan.md)
 
 Regeln: jede Änderung über Branch + PR, Merge nur nach OK des Owners. Keine Secrets committen.
 Datenbank-Änderungen nur als neue Datei in `supabase/migrations/` + Test in `supabase/tests/`.
@@ -30,7 +30,7 @@ Datenbank-Änderungen nur als neue Datei in `supabase/migrations/` + Test in `su
 - [ ] 2FA für Verwaltung
 - [ ] Einladungs-Code automatisch per E-Mail senden (wartet auf Resend)
 
-## Phase 2 · Bewohner + Aushänge 🔄 Code fertig (PR), Supabase-Schritte offen
+## Phase 2 · Bewohner + Aushänge ✅ Code (PR #8) – Supabase-Schritte offen
 - [x] Migration `0004_phase2_residents.sql` + Tests `rls_phase2.sql`:
   Bewohner kann `unit_id`/`status` nicht mehr ändern (nur Name + Sprache über `update_my_profile`),
   Hausmeister-Telefon/E-Mail nur mit `show_phone` (`building_contacts`), „Gelesen“ nur für sichtbare Aushänge,
@@ -48,10 +48,17 @@ Datenbank-Änderungen nur als neue Datei in `supabase/migrations/` + Test in `su
 - [ ] **Supabase Auth → Email Templates:** „Magic Link“ mit `{{ .Token }}` (Code statt Link); „Confirm signup“ zusätzlich `{{ .Token }}` (Link für Verwaltung bleibt)
 - [ ] Push (VAPID-Keys) + E-Mail-Benachrichtigung (Resend) – verschoben, brauchen Schlüssel
 
-## Phase 3 · Meldungen
-- [ ] Neue Meldung von Hausmeister **und** Bewohner, Fotos ohne GPS-Daten (Screen 4)
-- [ ] Meldungen-Liste + Detail + Handwerker zuweisen (Screen 5, 6)
-- [ ] Arbeit-Detail für Bewohner (Screen 10)
+## Phase 3 · Meldungen 🔄 Code fertig (PR), Supabase-Schritte offen
+- [x] Migration `0005_phase3_tickets.sql` + Tests `rls_phase3.sql`:
+  Bewohner melden immer privat (nur Verwaltung setzt „für alle“), Nachbarn sehen Arbeiten im Haus nur über
+  `building_works` (ohne Melder, Wohnung, Fotos), Verlauf automatisch per Trigger, privater Bucket `ticket-photos`
+- [x] Neue Meldung von Hausmeister **und** Bewohner, bis 3 Fotos, verkleinert + ohne GPS/EXIF (Screen 4) – `/app/report`, `/admin/buildings/:id/tickets/new`
+- [x] Meldungen-Liste mit Filter, dringend zuerst (Screen 5) – `/admin/buildings/:id/tickets`
+- [x] Detail: Status, Priorität, Handwerker, Termin, „für alle“, Nachricht an Bewohner, Verlauf (Screen 6)
+- [x] Handwerker verwalten – `/admin/contractors`
+- [x] Arbeit-Detail + Meine Meldungen + Arbeiten im Haus für Bewohner (Screen 10) – `/app/reports`, `/app/works/:id`
+- [ ] **Supabase:** `0005` im SQL-Editor ausführen (nach `0004`)
+- [ ] Benachrichtigung bei Statusänderung (braucht Push) · Übersetzung der Verwaltungs-Notizen (verschoben)
 
 ## Phase 4 · Echttest
 - [ ] Datenschutzerklärung, AVV, AGB
