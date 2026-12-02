@@ -91,3 +91,30 @@ select, input { font-size: 16px; padding: 12px; border-radius: 12px; border: 1px
 .dialog h2 { font-size: 18px; margin: 0; color: var(--brand-strong); }
 .codebox { font-family: ui-monospace, monospace; font-size: 30px; letter-spacing: 4px; text-align: center; background: var(--card); border: 2px dashed var(--brand); border-radius: 14px; padding: 14px; margin: 0; direction: ltr; }
 .center { align-items: center; text-align: center; }
+
+/* ─── Phase 2: Bewohner + Aushänge ─── */
+h2 { color: var(--brand-strong); font-size: 18px; margin-top: 28px; }
+textarea { font: inherit; font-size: 16px; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); color: var(--ink); resize: vertical; }
+fieldset.field { border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; }
+legend { font-weight: 600; padding: 0 6px; }
+.check { display: flex; gap: 10px; align-items: flex-start; line-height: 1.5; }
+.check input { margin-top: 4px; width: 18px; height: 18px; flex: none; }
+.btn.danger { display: block; margin-top: 16px; background: #b0245f; color: #fff; font-size: 18px; }
+.btn.danger:hover { background: #8c1c4b; }
+.quick { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.list { list-style: none; padding: 0; display: grid; gap: 10px; }
+.item { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; color: var(--ink); text-decoration: none; }
+.item.type-urgent { border-inline-start: 5px solid #b0245f; }
+.item .row { gap: 8px; flex-wrap: wrap; align-items: center; }
+.badge.new { background: var(--brand); color: var(--btn-text); }
+.de { unicode-bidi: plaintext; text-align: start; }
+.body { white-space: pre-wrap; line-height: 1.6; }
+.who { color: var(--brand); font-weight: 600; }
+.numbers { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-top: 16px; }
+.num { display: flex; flex-direction: column; align-items: center; padding: 14px; border-radius: 16px; background: var(--card); border: 2px solid #b0245f; color: var(--ink); text-decoration: none; }
+.num b { font-size: 30px; color: #b0245f; }
+@media (prefers-color-scheme: dark) {
+  .btn.danger { background: #f19bbf; color: #121033; }
+  .num { border-color: #f19bbf; } .num b { color: #f19bbf; }
+  .item.type-urgent { border-inline-start-color: #f19bbf; }
+}
