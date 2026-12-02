@@ -1,6 +1,6 @@
 # HAUVI – Stand & To-do
 
-Stand: 01.12.2026 · Live: https://hauvi.vercel.app · Plan & Entscheidungen: [`docs/plan.md`](docs/plan.md)
+Stand: 02.12.2026 · Live: https://hauvi.vercel.app · Plan & Entscheidungen: [`docs/plan.md`](docs/plan.md)
 
 Regeln: jede Änderung über Branch + PR, Merge nur nach OK des Owners. Keine Secrets committen.
 Datenbank-Änderungen nur als neue Datei in `supabase/migrations/` + Test in `supabase/tests/`.
@@ -37,6 +37,8 @@ Datenbank-Änderungen nur als neue Datei in `supabase/migrations/` + Test in `su
 - [ ] Neuer Aushang + geplante Veröffentlichung (Screen 7)
 - [ ] Aushang lesen, „Gelesen“, Lesequote für die Verwaltung (Screen 11)
 - [ ] Kontakt & Notdienst, Telefonnummer nur wenn `show_phone` (Screen 12)
+- [ ] **Notfall-Button** auf der Startseite: Wasser/Gas/Lift steckt → direkt anrufen, kein Ticket (neu 02.12.)
+- [ ] **„Wer zahlt was?“**: feste Seite in der Sprache des Bewohners zu MRG/WEG – Reparaturen, Ausmalen, Kosten (neu 02.12.)
 - [ ] Push + E-Mail-Benachrichtigung
 
 ## Phase 3 · Meldungen
@@ -49,9 +51,13 @@ Datenbank-Änderungen nur als neue Datei in `supabase/migrations/` + Test in `su
 - [ ] Ein echtes Haus für einen Monat
 
 ## Bewusst verschoben
-- Automatische Übersetzung der Aushänge (Tabellen dafür existieren schon)
+- Automatische Übersetzung der Aushänge (Tabellen dafür existieren schon) – bald nach V1, Woonig bietet das schon
 - Handwerker-Link ohne Konto
 - Zusatz-Features: mehrere Häuser pro Verwaltung (UI), Waschküche buchen, Hausordnung/Dokumente, Umfragen, Auszug, Monatsbericht
+
+## Wettbewerb (Recherche 02.12.)
+casavi (ab 219 €/Monat), iDWELL (Wien), Woonig (Übersetzung 125+ Sprachen), hausify (gratis bis 10 Einheiten), Unitify, etg24 – alle für das Verwaltungsbüro gebaut.
+Unser Fokus: **Hausmeister zuerst**, Lesequote als Nachweis, Registrierung nur übers Büro, PWA ohne Store-Updates, Notfall-Button, „Wer zahlt was?“, österreichisch (Stiege/Top), klarer öffentlicher Preis. Nicht über den niedrigsten Preis konkurrieren.
 
 ## Lokal entwickeln
 ```bash
