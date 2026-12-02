@@ -5,6 +5,7 @@ import { useLang } from '../../lib/lang'
 import { useResident } from '../../lib/resident'
 import { NOTICE_TYPE_KEY, formatDateTime, type Notice } from '../../lib/types'
 import LangSelect from './LangSelect'
+import { WorkItem, useWorks } from './MyReports'
 
 type Row = Notice & { notice_reads: { resident_id: string }[] }
 
@@ -14,6 +15,7 @@ export default function ResidentHome() {
   const { residency } = useResident()
   const [notices, setNotices] = useState<Row[] | null>(null)
   const [error, setError] = useState('')
+  const works = useWorks(residency.building.id)
 
   useEffect(() => {
     if (!supabase) return
@@ -38,10 +40,19 @@ export default function ResidentHome() {
       </header>
 
       <Link to="/app/emergency" className="btn danger">⚠ {tr('emergency')}</Link>
+      <Link to="/app/report" className="btn report">+ {tr('reportIssue')}</Link>
       <nav className="quick">
+        <Link to="/app/reports" className="btn secondary">{tr('myReports')}</Link>
         <Link to="/app/contact" className="btn secondary">{tr('contact')}</Link>
         <Link to="/app/rights" className="btn secondary">{tr('rights')}</Link>
       </nav>
+
+      {works && works.length > 0 && (
+        <>
+          <h2>{tr('works')}</h2>
+          <ul className="list">{works.slice(0, 3).map((w) => <WorkItem key={w.id} w={w} lang={lang} tr={tr} />)}</ul>
+        </>
+      )}
 
       <h2>{tr('notices')}</h2>
       {lang !== 'de' && <p className="muted small">{tr('germanOnly')}</p>}
