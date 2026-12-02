@@ -7,6 +7,8 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: 'autoUpdate',
+      // Icons aus public/icon-source.svg (siehe pwa-assets.config.ts), Manifest-Icons + <link>-Tags werden automatisch gesetzt
+      pwaAssets: { config: true, overrideManifestIcons: true },
       manifest: {
         name: 'HAUVI',
         short_name: 'HAUVI',
@@ -15,7 +17,7 @@ export default defineConfig({
         background_color: '#F8FAFF',
         display: 'standalone',
         start_url: '/',
-        icons: [],
+        lang: 'de',
       },
     }),
   ],

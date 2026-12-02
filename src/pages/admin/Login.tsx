@@ -3,6 +3,7 @@ import { Navigate } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../lib/auth'
 import { friendlyError } from '../../lib/errors'
+import Logo from '../../components/Logo'
 
 /** Anmeldung für Hausverwaltung / Hausmeister (E-Mail + Passwort). 2FA folgt. */
 export default function Login() {
@@ -29,7 +30,7 @@ export default function Login() {
 
   return (
     <main className="page">
-      <h1>HAUVI · Verwaltung</h1>
+      <h1><Logo size={44} /> <span className="muted small">Verwaltung</span></h1>
       <div className="tabs">
         <button className={mode === 'login' ? 'tab active' : 'tab'} onClick={() => setMode('login')}>Anmelden</button>
         <button className={mode === 'signup' ? 'tab active' : 'tab'} onClick={() => setMode('signup')}>Registrieren</button>

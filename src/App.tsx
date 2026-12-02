@@ -1,6 +1,7 @@
 import { Link, Route, Routes } from 'react-router-dom'
 import { t } from './i18n/strings'
 import Placeholder from './pages/Placeholder'
+import Logo from './components/Logo'
 import Login from './pages/admin/Login'
 import RequireAdmin from './pages/admin/RequireAdmin'
 import Dashboard from './pages/admin/Dashboard'
@@ -64,7 +65,7 @@ export default function App() {
 function Home() {
   return (
     <main className="page">
-      <h1>{t('de', 'appName')}</h1>
+      <h1><Logo size={56} /></h1>
       <p className="muted">{t('de', 'tagline')}</p>
       <nav className="stack">
         <Link className="btn" to="/app">{t('de', 'residentArea')}</Link>

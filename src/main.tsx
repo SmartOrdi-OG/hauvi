@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom'
 import App from './App'
 import { AuthProvider } from './lib/auth'
 import { LangProvider } from './lib/lang'
+import '@fontsource/dm-sans/500.css'
 import './styles.css'
 
 createRoot(document.getElementById('root')!).render(
