@@ -5,4 +5,4 @@ DB="${PGDATABASE:-hauvi_test}"
 dropdb --if-exists "$DB"; createdb "$DB"
 psql -q -v ON_ERROR_STOP=1 -d "$DB" -f supabase/tests/stub_supabase.sql
 for f in supabase/migrations/*.sql; do psql -q -v ON_ERROR_STOP=1 -d "$DB" -f "$f"; done
-psql -q -v ON_ERROR_STOP=1 -d "$DB" -f supabase/tests/rls_phase1.sql
+for f in supabase/tests/rls_*.sql; do psql -q -v ON_ERROR_STOP=1 -d "$DB" -f "$f"; done
