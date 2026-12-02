@@ -57,8 +57,15 @@ Datenbank-Änderungen nur als neue Datei in `supabase/migrations/` + Test in `su
 - [x] Detail: Status, Priorität, Handwerker, Termin, „für alle“, Nachricht an Bewohner, Verlauf (Screen 6)
 - [x] Handwerker verwalten – `/admin/contractors`
 - [x] Arbeit-Detail + Meine Meldungen + Arbeiten im Haus für Bewohner (Screen 10) – `/app/reports`, `/app/works/:id`
-- [ ] **Supabase:** `0005` im SQL-Editor ausführen (nach `0004`)
+- [x] **Supabase:** `0004` + `0005` ausgeführt (02.12.)
 - [ ] Benachrichtigung bei Statusänderung (braucht Push) · Übersetzung der Verwaltungs-Notizen (verschoben)
+
+## Bewohner-Daten (02.12.)
+- [x] Verwaltung sieht pro Wohnung Name, E-Mail, Telefon, Sprache (`building_residents`, Migration `0006`)
+- [x] Telefon freiwillig bei der Aktivierung, später änderbar auf der Startseite (`set_my_phone`)
+- [x] Auszug: „Ausgezogen“ löscht Verknüpfung + persönliche Daten (`move_out_resident`)
+- [x] QR-Code in der App scannen (Aktivierung)
+- [ ] Datenschutzerklärung: Telefonnummer + Weitergabe an die Hausverwaltung erwähnen
 
 ## Phase 4 · Echttest
 - [ ] Datenschutzerklärung, AVV, AGB
@@ -68,7 +75,7 @@ Datenbank-Änderungen nur als neue Datei in `supabase/migrations/` + Test in `su
 ## Bewusst verschoben
 - Automatische Übersetzung der Aushänge (Tabellen dafür existieren schon) – bald nach V1, Woonig bietet das schon
 - Handwerker-Link ohne Konto
-- Zusatz-Features: mehrere Häuser pro Verwaltung (UI), Waschküche buchen, Hausordnung/Dokumente, Umfragen, Auszug, Monatsbericht
+- Zusatz-Features: mehrere Häuser pro Verwaltung (UI), Waschküche buchen, Hausordnung/Dokumente, Umfragen, Monatsbericht
 
 ## Wettbewerb (Recherche 02.12.)
 casavi (ab 219 €/Monat), iDWELL (Wien), Woonig (Übersetzung 125+ Sprachen), hausify (gratis bis 10 Einheiten), Unitify, etg24 – alle für das Verwaltungsbüro gebaut.

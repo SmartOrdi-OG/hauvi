@@ -22,3 +22,17 @@ describe('Einladungs-Code aus QR', () => {
     expect(formatInviteCode('ab-cd ef!gh12')).toBe('ABCD-EFGH')
   })
 })
+
+import { normalizePhone } from '../src/lib/phone'
+
+describe('Telefonnummer', () => {
+  it('leer = keine Nummer', () => { expect(normalizePhone('  ')).toBeNull() })
+  it('übliche Formate sind gültig', () => {
+    expect(normalizePhone(' +43 660 1234567 ')).toBe('+43 660 1234567')
+    expect(normalizePhone('0732/123-456')).toBe('0732/123-456')
+  })
+  it('Text und zu kurze Nummern sind ungültig', () => {
+    expect(normalizePhone('ruf mich an')).toBeUndefined()
+    expect(normalizePhone('123')).toBeUndefined()
+  })
+})

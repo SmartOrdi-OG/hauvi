@@ -7,8 +7,9 @@ import LangSelect from './LangSelect'
 import Logo from '../../components/Logo'
 import QrScanner from '../../components/QrScanner'
 import { extractInviteCode, formatInviteCode } from '../../lib/invite'
+import { normalizePhone } from '../../lib/phone'
 
-/** Screen 9: Sprache → Einladungs-Code (eintippen oder QR scannen) + Name + Zustimmung → Konto mit der Wohnung verbunden. */
+/** Screen 9: Sprache → Einladungs-Code (eintippen oder QR scannen) + Name + Telefon (freiwillig) + Zustimmung → Konto mit der Wohnung verbunden. */
 export default function Activate() {
   const { lang, tr, dir } = useLang()
   const { session, loading } = useAuth()
@@ -16,6 +17,7 @@ export default function Activate() {
   const navigate = useNavigate()
   const [code, setCode] = useState((params.get('code') ?? '').toUpperCase().slice(0, 9))
   const [name, setName] = useState('')
+  const [phone, setPhone] = useState('')
   const [consent, setConsent] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -30,14 +32,19 @@ export default function Activate() {
   async function onSubmit(e: FormEvent) {
     e.preventDefault()
     if (!supabase) return
+    const p = normalizePhone(phone)
+    if (p === undefined) return setError(tr('invalidPhone'))
     setBusy(true); setError('')
     const { data, error } = await supabase.rpc('redeem_invite', { p_code: code, p_display_name: name.trim(), p_language: lang })
+    if (error || !data) {
+      setBusy(false)
+      const m = error?.message ?? 'invalid_or_expired_code'
+      return setError(m === 'too_many_attempts' ? tr('tooManyAttempts') : m.includes('invalid_or_expired_code') ? tr('wrongCode') : tr('error'))
+    }
+    if (p) await supabase.rpc('set_my_phone', { p_phone: p })  // freiwillig; Fehler hier blockiert die Aktivierung nicht
     setBusy(false)
-    if (error) return setError(error.message === 'too_many_attempts' ? tr('tooManyAttempts') : tr('error'))
-    if (!data) return setError(tr('wrongCode'))
     navigate('/app', { replace: true })
   }
-
 
   return (
     <main className="page" dir={dir}>
@@ -55,6 +62,9 @@ export default function Activate() {
           : <button type="button" className="btn secondary" onClick={() => setScan(true)}>{tr('scanQr')}</button>}
         <label className="field"><span>{tr('yourName')}</span>
           <input required maxLength={80} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
+        </label>
+        <label className="field"><span>{tr('phoneLabel')}</span>
+          <input type="tel" dir="ltr" maxLength={20} value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" placeholder="+43 …" />
         </label>
         <label className="check"><input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} />
           <span>{tr('consent')}</span>
