@@ -5,8 +5,10 @@ import { useAuth } from '../../lib/auth'
 import { useLang } from '../../lib/lang'
 import LangSelect from './LangSelect'
 import Logo from '../../components/Logo'
+import QrScanner from '../../components/QrScanner'
+import { extractInviteCode, formatInviteCode } from '../../lib/invite'
 
-/** Screen 9: Sprache → Einladungs-Code + Name + Zustimmung → Konto mit der Wohnung verbunden. */
+/** Screen 9: Sprache → Einladungs-Code (eintippen oder QR scannen) + Name + Zustimmung → Konto mit der Wohnung verbunden. */
 export default function Activate() {
   const { lang, tr, dir } = useLang()
   const { session, loading } = useAuth()
@@ -17,6 +19,7 @@ export default function Activate() {
   const [consent, setConsent] = useState(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [scan, setScan] = useState(false)
 
   if (loading) return <main className="page"><p className="muted">…</p></main>
   if (!session) {
@@ -35,10 +38,6 @@ export default function Activate() {
     navigate('/app', { replace: true })
   }
 
-  const formatted = (v: string) => {
-    const raw = v.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8)
-    return raw.length > 4 ? `${raw.slice(0, 4)}-${raw.slice(4)}` : raw
-  }
 
   return (
     <main className="page" dir={dir}>
@@ -48,9 +47,12 @@ export default function Activate() {
       <form onSubmit={onSubmit} className="stack">
         <p className="muted">{tr('activateHint')}</p>
         <label className="field"><span>{tr('inviteCode')}</span>
-          <input className="code" dir="ltr" value={code} onChange={(e) => setCode(formatted(e.target.value))}
+          <input className="code" dir="ltr" value={code} onChange={(e) => setCode(formatInviteCode(e.target.value))}
             placeholder="XXXX-XXXX" autoComplete="one-time-code" maxLength={9} />
         </label>
+        {scan
+          ? <QrScanner accept={(t) => extractInviteCode(t, location.origin)} onResult={(c) => { setCode(c); setScan(false) }} onClose={() => setScan(false)} />
+          : <button type="button" className="btn secondary" onClick={() => setScan(true)}>{tr('scanQr')}</button>}
         <label className="field"><span>{tr('yourName')}</span>
           <input required maxLength={80} value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
         </label>
