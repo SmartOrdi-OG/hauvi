@@ -4,6 +4,7 @@ import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../lib/auth'
 import { useLang } from '../../lib/lang'
 import LangSelect from './LangSelect'
+import Logo from '../../components/Logo'
 
 /** Bewohner-Login ohne Passwort: E-Mail → 6-stelliger Code (Supabase OTP). */
 export default function ResidentLogin() {
@@ -40,6 +41,7 @@ export default function ResidentLogin() {
 
   return (
     <main className="page" dir={dir}>
+      <Logo size={36} />
       <h1>{tr('loginTitle')}</h1>
       <LangSelect />
       {!sent ? (

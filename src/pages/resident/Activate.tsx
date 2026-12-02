@@ -4,6 +4,7 @@ import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../lib/auth'
 import { useLang } from '../../lib/lang'
 import LangSelect from './LangSelect'
+import Logo from '../../components/Logo'
 
 /** Screen 9: Sprache → Einladungs-Code + Name + Zustimmung → Konto mit der Wohnung verbunden. */
 export default function Activate() {
@@ -41,6 +42,7 @@ export default function Activate() {
 
   return (
     <main className="page" dir={dir}>
+      <Logo size={36} />
       <h1>{tr('activateTitle')}</h1>
       <LangSelect />
       <form onSubmit={onSubmit} className="stack">
