@@ -118,3 +118,22 @@ legend { font-weight: 600; padding: 0 6px; }
   .num { border-color: #f19bbf; } .num b { color: #f19bbf; }
   .item.type-urgent { border-inline-start-color: #f19bbf; }
 }
+
+/* ─── Phase 3: Meldungen ─── */
+.chips { display: flex; gap: 8px; flex-wrap: wrap; }
+.chips .tab { padding: 10px 14px; }
+.btn.report { display: block; margin-top: 12px; }
+.quick { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+.thumbs { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.thumb { width: 104px; margin: 0; display: flex; flex-direction: column; gap: 4px; align-items: center; }
+.thumb img { width: 104px; height: 104px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); }
+.thumb.add { height: 104px; justify-content: center; border: 2px dashed var(--brand); border-radius: 12px; color: var(--brand); font-weight: 600; cursor: pointer; text-align: center; padding: 6px; }
+.badge.st-open { background: var(--badge-wait-bg); color: var(--badge-wait-ink); outline: 1.5px dashed var(--indigo-300); outline-offset: -1.5px; }
+.badge.st-in_progress { background: var(--brand); color: var(--btn-text); }
+.badge.st-done { background: var(--badge-ok-bg); color: var(--badge-ok-ink); }
+a.unit.ticket { color: var(--ink); text-decoration: none; }
+.unit.ticket.urgent { border-inline-start: 5px solid #b0245f; }
+.timeline { list-style: none; padding: 0; margin: 0; border-inline-start: 2px solid var(--border); }
+.timeline li { display: flex; flex-direction: column; gap: 2px; padding-block: 8px 12px; padding-inline: 16px 0; position: relative; }
+.timeline li::before { content: ''; position: absolute; inset-inline-start: -7px; top: 12px; width: 12px; height: 12px; border-radius: 50%; background: var(--brand); }
+.hint.ok { color: #1e7a4d; }

@@ -1,4 +1,5 @@
 import type { LangCode } from './languages'
+import { ticketsAr, ticketsBs, ticketsDe, ticketsEn, ticketsFa, ticketsPl, ticketsRo, ticketsTr, ticketsUk } from './strings-tickets'
 
 /** UI-Texte für Bewohner. Deutsch ist Quelle; fehlende Übersetzungen fallen auf Deutsch zurück.
  *  Die Verwaltungs-Oberfläche ist (vorerst) nur Deutsch und nutzt diese Datei nicht. */
@@ -60,12 +61,14 @@ const de = {
   euro: 'Euro-Notruf',
   notLinked: 'Dieses Konto ist noch mit keiner Wohnung verbunden.',
   error: 'Etwas ist schiefgelaufen. Bitte erneut versuchen.',
+  ...ticketsDe,
 }
 
 export type StringKey = keyof typeof de
 type Strings = Record<StringKey, string>
 
 const en: Partial<Strings> = {
+  ...ticketsEn,
   adminArea: 'Management', residentArea: 'Residents',
   activateTitle: 'Activate account', activateHint: 'Enter the code you received from your property management.',
   machineTranslation: 'Automatic translation – the German text is authoritative.', showOriginal: 'Show original',
@@ -89,6 +92,7 @@ const en: Partial<Strings> = {
 }
 
 const ar: Partial<Strings> = {
+  ...ticketsAr,
   adminArea: 'الإدارة', residentArea: 'السكان',
   activateTitle: 'تفعيل الحساب', activateHint: 'أدخل الرمز الذي حصلت عليه من إدارة المبنى.',
   machineTranslation: 'ترجمة آلية – النص الألماني هو المعتمد.', showOriginal: 'عرض النص الأصلي',
@@ -112,6 +116,7 @@ const ar: Partial<Strings> = {
 }
 
 const tr: Partial<Strings> = {
+  ...ticketsTr,
   activateTitle: 'Hesabı etkinleştir', activateHint: 'Bina yönetiminizden aldığınız kodu girin.',
   machineTranslation: 'Otomatik çeviri – geçerli olan Almanca metindir.', showOriginal: 'Orijinali göster', language: 'Dil',
   loginTitle: 'Giriş yap', emailLabel: 'E-posta adresi', sendCode: 'Kod gönder', codeSentTo: 'Şu adrese bir kod gönderdik:',
@@ -132,6 +137,7 @@ const tr: Partial<Strings> = {
 }
 
 const bs: Partial<Strings> = {
+  ...ticketsBs,
   activateTitle: 'Aktiviraj račun', activateHint: 'Unesi kod koji si dobio/la od upravitelja zgrade.',
   machineTranslation: 'Automatski prijevod – mjerodavan je njemački tekst.', showOriginal: 'Prikaži original', language: 'Jezik',
   loginTitle: 'Prijava', emailLabel: 'E-mail adresa', sendCode: 'Pošalji kod', codeSentTo: 'Poslali smo ti kod na:',
@@ -152,6 +158,7 @@ const bs: Partial<Strings> = {
 }
 
 const ro: Partial<Strings> = {
+  ...ticketsRo,
   activateTitle: 'Activează contul', activateHint: 'Introdu codul primit de la administrația clădirii.',
   machineTranslation: 'Traducere automată – textul german este cel valabil.', showOriginal: 'Arată originalul', language: 'Limba',
   loginTitle: 'Autentificare', emailLabel: 'Adresa de e-mail', sendCode: 'Trimite codul', codeSentTo: 'Ți-am trimis un cod la:',
@@ -172,6 +179,7 @@ const ro: Partial<Strings> = {
 }
 
 const pl: Partial<Strings> = {
+  ...ticketsPl,
   activateTitle: 'Aktywuj konto', activateHint: 'Wpisz kod otrzymany od zarządcy budynku.',
   machineTranslation: 'Tłumaczenie automatyczne – obowiązuje tekst niemiecki.', showOriginal: 'Pokaż oryginał', language: 'Język',
   loginTitle: 'Zaloguj się', emailLabel: 'Adres e-mail', sendCode: 'Wyślij kod', codeSentTo: 'Wysłaliśmy kod na adres:',
@@ -192,6 +200,7 @@ const pl: Partial<Strings> = {
 }
 
 const uk: Partial<Strings> = {
+  ...ticketsUk,
   activateTitle: 'Активувати обліковий запис', activateHint: 'Введіть код, який ви отримали від керуючої компанії будинку.',
   machineTranslation: 'Автоматичний переклад – чинним є німецький текст.', showOriginal: 'Показати оригінал', language: 'Мова',
   loginTitle: 'Увійти', emailLabel: 'Електронна пошта', sendCode: 'Надіслати код', codeSentTo: 'Ми надіслали код на:',
@@ -212,6 +221,7 @@ const uk: Partial<Strings> = {
 }
 
 const fa: Partial<Strings> = {
+  ...ticketsFa,
   activateTitle: 'فعال‌سازی حساب', activateHint: 'کدی را که از مدیریت ساختمان گرفته‌اید وارد کنید.',
   machineTranslation: 'ترجمهٔ خودکار – متن آلمانی معتبر است.', showOriginal: 'نمایش متن اصلی', language: 'زبان',
   loginTitle: 'ورود', emailLabel: 'آدرس ایمیل', sendCode: 'ارسال کد', codeSentTo: 'یک کد برایتان فرستادیم به:',

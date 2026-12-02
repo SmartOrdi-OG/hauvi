@@ -57,7 +57,7 @@ export default function Dashboard() {
     <main className="page wide">
       <header className="row between">
         <div><h1>{org.name}</h1><p className="muted">Gebäude</p></div>
-        <button className="link" onClick={logout}>Abmelden</button>
+        <span className="row"><Link className="link" to="/admin/contractors">Handwerker</Link><button className="link" onClick={logout}>Abmelden</button></span>
       </header>
       {error && <p className="error">{error}</p>}
       <div className="cards">

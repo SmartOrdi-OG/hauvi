@@ -32,3 +32,12 @@ describe('Fehlertexte', () => {
     expect(friendlyError(new Error('forbidden'))).toBe('Keine Berechtigung für dieses Gebäude.')
   })
 })
+
+import { fitSize } from '../src/lib/image'
+describe('Fotos verkleinern', () => {
+  it('lässt kleine Bilder unverändert', () => expect(fitSize(800, 600)).toEqual({ w: 800, h: 600 }))
+  it('skaliert die längere Seite auf 1600', () => {
+    expect(fitSize(4000, 3000)).toEqual({ w: 1600, h: 1200 })
+    expect(fitSize(3000, 4000)).toEqual({ w: 1200, h: 1600 })
+  })
+})
